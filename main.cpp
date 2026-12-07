@@ -1,13 +1,21 @@
-// main.cpp
-// Compile:  g++ -std=c++11 -o uno main.cpp Card.cpp Player.cpp Deck.cpp Game.cpp
-// Run:      ./uno
 #include <ctime>
 #include "Game.h"
 
 int main() {
     srand(static_cast<unsigned>(time(nullptr)));
     cout << "\n              U N O\n\nFirst player to empty their hand wins.\n\n";
-    Game game;
-    game.run();
+    try {
+        Game game;
+        game.run();
+    } catch (const InputClosedException&) {
+        cout << "\nInput closed - exiting.\n";
+        return 0;
+    } catch (const UnoException& e) {
+        cerr << "Game error: " << e.what() << "\n";
+        return 1;
+    } catch (const exception& e) {
+        cerr << "Unexpected error: " << e.what() << "\n";
+        return 2;
+    }
     return 0;
 }

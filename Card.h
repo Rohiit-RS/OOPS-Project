@@ -1,11 +1,10 @@
-// Card.h
 #ifndef CARD_H
 #define CARD_H
 
 #include "Utils.h"
 
-typedef char Color;   // 'R','Y','G','B','W'
-typedef char Value;   // '0'-'9','S','R','D','W','4'
+typedef char Color;
+typedef char Value;
 
 class Card {
 private:

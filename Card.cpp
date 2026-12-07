@@ -1,4 +1,3 @@
-// Card.cpp
 #include "Card.h"
 
 int Card::cardsCreated = 0;
@@ -10,6 +9,11 @@ Card::Card() {
 }
 
 Card::Card(Color c, Value v) {
+    bool ok = (c == 'W') ? (v == 'W' || v == '4')
+                         : (string("RYGB").find(c) != string::npos &&
+                            string("0123456789SRD").find(v) != string::npos);
+    if (!ok)
+        throw InvalidCardException(string(1, c) + string(1, v) + " is not a UNO card");
     color = c;
     value = v;
     cardsCreated++;

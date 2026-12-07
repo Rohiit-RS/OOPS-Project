@@ -1,4 +1,3 @@
-// Deck.cpp
 #include "Deck.h"
 
 Deck::Deck() {
@@ -11,58 +10,52 @@ void Deck::reset() {
     const string colors = "RYGB";
     const string values = "123456789SRD";
     for (size_t c = 0; c < colors.size(); ++c) {
-        drawPile.push_back(Card(colors[c], '0'));
+        drawPile.push(Card(colors[c], '0'));
         for (size_t v = 0; v < values.size(); ++v) {
-            drawPile.push_back(Card(colors[c], values[v]));
-            drawPile.push_back(Card(colors[c], values[v]));
+            drawPile.push(Card(colors[c], values[v]));
+            drawPile += Card(colors[c], values[v]);
         }
     }
     for (int i = 0; i < 4; ++i) {
-        drawPile.push_back(Card('W', 'W'));
-        drawPile.push_back(Card('W', '4'));
+        drawPile.push(Card('W', 'W'));
+        drawPile.push(Card('W', '4'));
     }
-    shuffleArray(drawPile);
+    drawPile.shuffle();
 }
 
 void Deck::refill() {
     if (discardPile.size() <= 1) return;
-    Card topCard = discardPile.back();
-    discardPile.pop_back();
-    while (!discardPile.empty()) {
-        drawPile.push_back(discardPile.back());
-        discardPile.pop_back();
-    }
-    shuffleArray(drawPile);
-    discardPile.push_back(topCard);
+    Card topCard = discardPile.pop();
+    while (!discardPile.empty())
+        drawPile.push(discardPile.pop());
+    drawPile.shuffle();
+    discardPile.push(topCard);
     cout << "  (Draw pile empty - discard pile reshuffled)\n";
 }
 
-bool Deck::draw(Card& out) {
+Card Deck::draw() {
     if (drawPile.empty()) refill();
-    if (drawPile.empty()) return false;
-    out = drawPile.back();
-    drawPile.pop_back();
-    return true;
+    try {
+        return drawPile.pop();
+    } catch (const EmptyPileException&) {
+        throw DeckExhaustedException();
+    }
 }
 
 Card Deck::startCard() {
-    Card c;
-    while (true) {
-        draw(c);
-        if (c.isWildDrawFour()) {
-            drawPile.insert(drawPile.begin() + drawPile.size() / 2, c);
-            continue;
-        }
-        break;
+    Card c = draw();
+    while (c.isWildDrawFour()) {
+        drawPile.insertMiddle(c);
+        c = draw();
     }
-    discardPile.push_back(c);
+    discardPile.push(c);
     return c;
 }
 
 void Deck::discard(const Card& c) {
-    discardPile.push_back(c);
+    discardPile.push(c);
 }
 
 const Card& Deck::top() const {
-    return discardPile.back();
+    return discardPile.top();
 }

@@ -8,7 +8,7 @@ Designed with clean Object-Oriented Programming (OOP) principles, pass-and-play 
 
 ## Features
 
-- **2 to 10 Players Support:** Seamless pass-and-play local multiplayer with custom player names.
+- **2 to 10 Players Support (Human & Bot):** Seamless pass-and-play local multiplayer with custom player names, plus computer-controlled `BotPlayer` opponents.
 - **Complete Card Deck (108 Cards):**
   - Number cards (0–9) across 4 colors: **Red**, **Yellow**, **Green**, and **Blue**.
   - Action cards: **Skip (S)**, **Reverse (R)**, and **Draw Two (D)**.
@@ -33,11 +33,13 @@ This project highlights core C++ OOP paradigms:
 | Class / File | Responsibility |
 |---|---|
 | [`Card`](Card.h) / [`Card.cpp`](Card.cpp) | Represents an individual card (Color & Value). Implements comparison (`==`, `<`), string conversion, and `operator<<`. |
-| [`Deck`](Deck.h) / [`Deck.cpp`](Deck.cpp) | Manages the draw and discard piles, deck initialization (108 cards), shuffling, and pile recycling. |
-| [`Player`](Player.h) / [`Player.cpp`](Player.cpp) | Represents a player, their hand, playable card validation, hand sorting, stream I/O (`>>`, `<<`), and `operator+=`. |
+| [`Pile`](Pile.h) | Generic `Pile<T>` class template implementing a LIFO pile with shuffling and exception checks. |
+| [`Deck`](Deck.h) / [`Deck.cpp`](Deck.cpp) | Manages the draw and discard `Pile<Card>`s, deck initialization (108 cards), shuffling, and pile recycling. |
+| [`Player`](Player.h) / [`Player.cpp`](Player.cpp) | Abstract base class with runtime polymorphism for `HumanPlayer` and `BotPlayer`, hand management, stream I/O (`>>`, `<<`), and `operator+=`. |
 | [`Game`](Game.h) / [`Game.cpp`](Game.cpp) | Coordinates game loop, turn flow, challenges, dealer rotation, screen management, and Rule of Three memory management. |
+| [`Exceptions.h`](Exceptions.h) | Custom exception hierarchy (`UnoException`, `EmptyPileException`, `DeckExhaustedException`, `InvalidCardException`, `InputClosedException`). |
 | [`Utils.h`](Utils.h) | Utility functions, input validation helpers, and generic templates (`swapValues`, `shuffleArray`). |
-| [`main.cpp`](main.cpp) | Entry point that initializes random seeding and starts the game session. |
+| [`main.cpp`](main.cpp) | Entry point that initializes random seeding, runs the game session, and handles top-level exceptions. |
 
 ---
 
@@ -49,8 +51,10 @@ UNO/
 ├── Card.cpp      # Card class implementation
 ├── Deck.h        # Deck class header
 ├── Deck.cpp      # Deck class implementation
-├── Player.h      # Player class header
-├── Player.cpp    # Player class implementation
+├── Exceptions.h  # Custom UnoException hierarchy
+├── Pile.h        # Generic Pile<T> class template
+├── Player.h      # Player, HumanPlayer, and BotPlayer headers
+├── Player.cpp    # Player implementations
 ├── Game.h        # Game controller header
 ├── Game.cpp      # Game engine implementation
 ├── Utils.h       # Utility functions and template helpers

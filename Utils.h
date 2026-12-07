@@ -1,4 +1,3 @@
-// Utils.h 
 #ifndef UTILS_H
 #define UTILS_H
 
@@ -7,6 +6,7 @@
 #include <cstdlib>
 #include <vector>
 #include <utility>
+#include "Exceptions.h"
 
 using namespace std;
 
@@ -22,6 +22,7 @@ inline int readInt(const string& prompt, int lo, int hi) {
             cin.ignore(10000, '\n');
             if (v >= lo && v <= hi) return v;
         } else {
+            if (cin.eof()) throw InputClosedException();
             cin.clear();
             cin.ignore(10000, '\n');
         }
@@ -38,13 +39,13 @@ inline bool readYesNo(const string& prompt) {
             if (s[0] == 'y' || s[0] == 'Y') return true;
             if (s[0] == 'n' || s[0] == 'N') return false;
         } else {
+            if (cin.eof()) throw InputClosedException();
             cin.clear();
         }
         cout << "  Please answer y or n.\n";
     }
 }
 
-// ===== Function templates =====
 template <typename T>
 void swapValues(T& a, T& b) {
     T tmp = a;
